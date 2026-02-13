@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Una sorpresa para ti 🌹</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="intro-container">
+        <div class="envelope-wrapper">
+            <button id="open-btn">💌</button>
+        </div>
+        <h1>Tengo algo para ti...</h1>
+        <p class="subtitle">Sube el volumen 🔊</p>
+    </div>
+
+    <div id="video-container" class="hidden">
+        <div class="video-wrapper">
+            <video id="main-video" controls playsinline webkit-playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+        </div>
+        <p class="final-message">Feliz San Valentín amor mio ❤️</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

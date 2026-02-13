@@ -1,0 +1,137 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 100dvh se adapta mejor a navegadores móviles que 100vh */
+    height: 100dvh; 
+    overflow: hidden; /* Evita scroll cuando salen las rosas */
+    font-family: 'Poppins', sans-serif;
+    /* Degradado romántico animado */
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Pantalla de inicio */
+#intro-container {
+    text-align: center;
+    transition: opacity 0.8s ease;
+    z-index: 10;
+    padding: 20px;
+}
+
+#open-btn {
+    font-size: 5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: heartbeat 1.5s infinite;
+    /* Quitar el resaltado azul al tocar en móviles */
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 10px 10px rgba(214, 51, 108, 0.3));
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #fff;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    margin-top: 10px;
+}
+
+.subtitle {
+    color: #fff;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* Animación del corazón */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+/* Contenedor del video */
+#video-container {
+    width: 90%;
+    max-width: 800px; /* Límite para PC */
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* Soporte Safari iOS */
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    opacity: 0; 
+    transform: scale(0.9);
+    transition: all 1s ease;
+    z-index: 20;
+    display: none; /* Oculto inicialmente */
+}
+
+/* Clase para mostrar el video */
+#video-container.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+video {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.final-message {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #880e4f;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Estilos de las rosas generadas por JS */
+.rose {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2rem;
+    pointer-events: none; /* Para que no interfieran con el click del video */
+    z-index: 5;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* AJUSTES PARA MÓVILES */
+@media (max-width: 600px) {
+    #open-btn { font-size: 4rem; }
+    h1 { font-size: 2rem; }
+    #video-container { width: 95%; padding: 10px; }
+    .final-message { font-size: 1.5rem; }
+}
